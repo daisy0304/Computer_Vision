@@ -67,6 +67,19 @@ CV_project/
 
 ## 4. How to reproduce
 
+### Quick start: reproduce the numbers in the report (no re-training)
+
+1. Download the shared Drive folder (see Section 3) and place it at `MyDrive/CV_project/`. It contains the trained checkpoints,
+   the saved scores and anomaly maps, and the perturbed test images.
+2. Open each notebook in Google Colab (File > Open notebook > GitHub), set the runtime to T4 GPU, and run all cells (Runtime > Run all).
+3. Run, in this order: `04_results/thresholds.ipynb`, `04_results/results.ipynb`, `04_results/robustness.ipynb`.
+   They reproduce `thresholds.csv`, `table_performance.csv`, `results_metrics.csv` (32 rows), and `table_drop.csv`,
+   which are the numbers in the report.
+
+### Full pipeline (re-training from scratch)
+
+Training is not fully deterministic, so re-training can change the numbers slightly (for example in the third decimal).
+Training takes about 4 to 9 minutes per model and category on a Colab T4 (PaDiM runs on CPU and takes longer).
 Run the notebooks in Colab (T4 GPU) in this order.
 
 | Step | Notebook | Output |
