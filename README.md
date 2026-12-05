@@ -1,4 +1,3 @@
-# Computer_Vision
 # Comparative Analysis of Anomaly Detection Models for Surface Defect Detection
 
 Computer Vision course project. We compare four anomaly detection models (PatchCore, PaDiM, EfficientAD, FastFlow)
