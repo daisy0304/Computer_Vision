@@ -70,14 +70,16 @@ CV_project/
 
 1. Download the shared Drive folder (see Section 3) and place it at `MyDrive/CV_project/`. It contains the trained checkpoints,
    the saved scores and anomaly maps, and the perturbed test images.
-2. Open each notebook in Google Colab (File > Open notebook > GitHub), set the runtime to T4 GPU, and run all cells (Runtime > Run all).
+2. Open the three notebooks listed in step 3 in Google Colab (File > Open notebook > GitHub), set the runtime to T4 GPU,
+   and run all cells (Runtime > Run all) in the order given. No training notebook needs to be run.
 3. Run, in this order: `04_results/thresholds.ipynb`, `04_results/results.ipynb`, `04_results/robustness.ipynb`.
    They reproduce `thresholds.csv`, `table_performance.csv`, `results_metrics.csv` (32 rows), and `table_drop.csv`,
    which are the numbers in the report.
+4. Verify that the clean-image metrics match the values in Section 6 and that `results_metrics.csv` contains 32 rows.
 
 ### Full pipeline (re-training from scratch)
 
-Training is not fully deterministic, so re-training can change the numbers slightly (for example in the third decimal).
+Training is not fully deterministic, so re-training may produce slightly different results from those reported.
 Training takes about 4 to 9 minutes per model and category on a Colab T4 (PaDiM runs on CPU and takes longer).
 Run the notebooks in Colab (T4 GPU) in this order.
 
@@ -89,6 +91,9 @@ Run the notebooks in Colab (T4 GPU) in this order.
 | 4 | `04_results/results.ipynb` | clean-image metrics, speed and memory table, performance tables, figures |
 | 5 | `04_results/robustness.ipynb` | predictions on the perturbed test sets, `results_metrics.csv` (32 rows), `table_drop.csv`, drop figures |
 | 6 | `04_results/ErrorAnalysis_RobustnessEvaluation.ipynb` | error cases and qualitative overlays in `results/error_analysis`, `results/figures_qualitative`, `results/qualitative_robustness*` |
+
+For PatchCore, use only the notebooks ending in `_fixed.ipynb`.
+If the pre-generated perturbed images are not available, set `BUILD_ROBUSTNESS = True` in the preprocessing notebook.
 
 Notes:
 - `results.ipynb` and `robustness.ipynb` both write `results_metrics.csv`. It contains only the clean (C0) rows until the perturbed
